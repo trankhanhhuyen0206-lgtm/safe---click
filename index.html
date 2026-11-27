@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFE CLICK - An toàn số</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6fc;color:#172b4d;line-height:1.6}
+header{background:#102b57;color:white;padding:22px 16px;text-align:center}
+header h1{font-size:30px;margin:0}
+header p{margin:5px}
+nav{background:#1c4784;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold;display:inline-block}
+.hero{background:#dceaff;padding:38px 20px;text-align:center}
+.hero h2{font-size:28px;color:#102b57}
+button{background:#2463eb;color:white;border:0;border-radius:9px;padding:12px 18px;font-size:15px;cursor:pointer}
+main{max-width:850px;margin:auto;padding:20px}
+section{background:white;padding:22px;margin:18px 0;border-radius:15px;box-shadow:0 3px 12px #dce5f2}
+h2{color:#174582}
+.card{background:#edf4ff;padding:15px;border-radius:10px;margin:12px 0}
+input{padding:12px;width:100%;border:1px solid #aaa;border-radius:8px;margin:8px 0}
+footer{background:#102b57;color:white;text-align:center;padding:22px}
+.result{font-weight:bold;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🛡️ SAFE CLICK</h1>
+<p>An toàn số bắt đầu từ bạn</p>
+</header>
+
+<nav>
+<a href="#home">Trang chủ</a>
+<a href="#risk">Nhận diện nguy cơ</a>
+<a href="#skill">Kỹ năng</a>
+<a href="#quiz">Kiểm tra</a>
+<a href="#help">Trợ giúp</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Một cú nhấp thông minh – Một môi trường mạng an toàn</h2>
+<p>Trang web giúp học sinh nhận biết nguy cơ trên Internet, nâng cao kỹ năng tự bảo vệ và biết cách tìm kiếm sự trợ giúp.</p>
+<a href="#risk"><button>Khám phá ngay</button></a>
+</div>
+
+<main>
+<section id="risk">
+<h2>🔎 1. Nhận diện nguy cơ trên mạng</h2>
+<div class="card">
+<h3>🎣 Lừa đảo trực tuyến</h3>
+<p>Tin nhắn giả mạo, đường link lạ hoặc lời mời nhận quà nhằm đánh cắp thông tin cá nhân.</p>
+</div>
+<div class="card">
+<h3>💬 Bắt nạt trực tuyến</h3>
+<p>Những lời xúc phạm, đe dọa hoặc chia sẻ nội dung gây tổn thương người khác trên mạng.</p>
+</div>
+<div class="card">
+<h3>🔐 Lộ thông tin cá nhân</h3>
+<p>Chia sẻ mật khẩu, số điện thoại, địa chỉ hoặc hình ảnh riêng tư không đúng cách.</p>
+</div>
+</section>
+
+<section id="skill">
+<h2>🛡️ 2. Kỹ năng tự bảo vệ</h2>
+<div class="card">
+<b>Bước 1: Dừng lại</b>
+<p>Không vội nhấn vào đường link đáng ngờ.</p>
+</div>
+<div class="card">
+<b>Bước 2: Kiểm tra</b>
+<p>Xác minh người gửi và độ tin cậy của thông tin.</p>
+</div>
+<div class="card">
+<b>Bước 3: Bảo vệ</b>
+<p>Không cung cấp mật khẩu và thông tin cá nhân cho người lạ.</p>
+</div>
+<div class="card">
+<b>Bước 4: Tìm trợ giúp</b>
+<p>Chia sẻ sự việc với cha mẹ, giáo viên hoặc người lớn đáng tin cậy.</p>
+</div>
+</section>
+
+<section id="quiz">
+<h2>📝 3. Kiểm tra kiến thức</h2>
+<p><b>Câu 1:</b> Người lạ gửi đường link nhận quà và yêu cầu nhập mật khẩu. Bạn sẽ làm gì?</p>
+<button onclick="answer(0)">A. Nhấn vào đường link</button>
+<button onclick="answer(1)">B. Không nhấn và kiểm tra thông tin</button>
+<button onclick="answer(0)">C. Gửi mật khẩu để xác minh</button>
+<p id="result" class="result"></p>
+<hr>
+<p><b>Câu 2:</b> Khi bị bắt nạt trên mạng, bạn nên làm gì?</p>
+<button onclick="answer2(0)">A. Hùa theo</button>
+<button onclick="answer2(1)">B. Báo với người lớn đáng tin cậy</button>
+<button onclick="answer2(0)">C. Chia sẻ nội dung đó</button>
+<p id="result2" class="result"></p>
+</section>
+
+<section id="help">
+<h2>🤝 4. Tìm kiếm sự trợ giúp</h2>
+<p>Khi gặp tình huống không an toàn trên Internet, học sinh có thể:</p>
+<ul>
+<li>Trao đổi với cha mẹ hoặc giáo viên.</li>
+<li>Lưu lại thông tin cần thiết để báo cáo.</li>
+<li>Chặn và báo cáo tài khoản có hành vi xấu.</li>
+<li>Không tự giải quyết những tình huống vượt quá khả năng.</li>
+</ul>
+<p><b>Hãy nhớ:</b> Tìm kiếm sự trợ giúp là một kỹ năng tự bảo vệ bản thân.</p>
+</section>
+</main>
+
+<footer>
+<h3>SAFE CLICK</h3>
+<p>Chủ động nhận diện – Tự tin bảo vệ – Sẵn sàng tìm trợ giúp.</p>
+<p>Sản phẩm giáo dục kỹ năng an toàn số dành cho học sinh THPT.</p>
+</footer>
+
+<script>
+function answer(x){
+document.getElementById("result").innerText=
+x===1?"✅ Chính xác! Không nhấn vào đường link đáng ngờ.":"❌ Chưa đúng. Hãy chọn phương án B.";
+}
+function answer2(x){
+document.getElementById("result2").innerText=
+x===1?"✅ Chính xác! Hãy tìm người lớn đáng tin cậy.":"❌ Chưa đúng. Hãy chọn phương án B.";
+}
+</script>
+</body>
+</html>
