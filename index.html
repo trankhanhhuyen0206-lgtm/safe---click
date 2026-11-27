@@ -3,419 +3,319 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#192e58">
-<title>SAFE CLICK - An toàn số</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFE CLICK - An toàn trên môi trường số</title>
 <style>
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-html {
-  scroll-padding-top: 90px;
-}
-
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5fc;
-  color: #192e58;
-  line-height: 1.6;
-}
-
-header {
-  background: #192e58;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-}
-
-header h1 {
-  font-size: 34px;
-  margin: 5px;
-}
-
-header p {
-  margin: 5px;
-}
-
-nav {
-  background: #294c83;
-  padding: 12px 8px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 3px 8px #0002;
-}
-
-nav a {
-  display: inline-block;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 9px 10px;
-  margin: 3px;
-  border-radius: 8px;
-}
-
-nav a:hover,
-nav a:focus {
-  background: #456da9;
-}
-
-.hero {
-  text-align: center;
-  padding: 55px 20px;
-  background: #dce8ff;
-}
-
-.hero h2 {
-  font-size: 29px;
-  line-height: 1.3;
-}
-
-.hero p {
-  font-size: 17px;
-  max-width: 700px;
-  margin: 15px auto 25px;
-}
-
-section {
-  max-width: 850px;
-  margin: 25px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 18px;
-  box-shadow: 0 3px 12px #192e5810;
-  scroll-margin-top: 90px;
-}
-
-h2 {
-  color: #294c83;
-}
-
-li {
-  margin: 10px 0;
-}
-
-button {
-  background: #3563df;
-  color: white;
-  border: 0;
-  padding: 13px 22px;
-  border-radius: 10px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: #edf3ff;
-  color: #192e58;
-  margin: 10px 0;
-  border: 2px solid transparent;
-}
-
-.option.correct {
-  background: #d7f5df;
-  border-color: #269b50;
-}
-
-.option.wrong {
-  background: #ffe0e0;
-  border-color: #d34b4b;
-}
-
-#feedback {
-  padding: 14px;
-  background: #f1f5fc;
-  border-radius: 10px;
-  margin: 15px 0;
-}
-
-#result {
-  font-size: 20px;
-  font-weight: bold;
-  text-align: center;
-  margin: 20px 0;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #192e58;
-  color: white;
-}
-
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 28px;
-  }
-
-  nav {
-    padding: 7px 3px;
-  }
-
-  nav a {
-    font-size: 13px;
-    padding: 8px 6px;
-    margin: 2px;
-  }
-
-  .hero {
-    padding: 35px 15px;
-  }
-
-  .hero h2 {
-    font-size: 23px;
-  }
-
-  section {
-    margin: 15px 10px;
-    padding: 20px 16px;
-  }
-}
+:root{--navy:#102b55;--blue:#1769aa;--light:#edf5ff;--text:#24344d;--border:#dce7f5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:var(--text);line-height:1.7}
+header{background:var(--navy);color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#70c5ff}
+.header-note{font-size:13px;color:#d5e8ff}
+nav{background:white;padding:12px 4%;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #102b5512}
+nav a{color:var(--navy);text-decoration:none;padding:8px 11px;border-radius:8px;font-size:13px;font-weight:bold}
+nav a:hover{background:var(--light);color:var(--blue)}
+.container{width:90%;max-width:1100px;margin:auto}
+.hero{background:linear-gradient(130deg,#102b55,#1769aa);color:white;padding:70px 8%;text-align:center}
+.hero h1{font-size:44px;margin:0 0 12px}
+.hero p{max-width:760px;margin:10px auto;color:#e3f1ff;font-size:17px}
+.hero-tag{display:inline-block;border:1px solid #ffffff70;border-radius:30px;padding:7px 16px;margin-bottom:18px;font-size:13px}
+.hero-button{display:inline-block;margin-top:22px;background:white;color:var(--navy);text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold}
+section{padding:55px 0}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{color:var(--navy);font-size:29px;margin:0}
+.section-title p{color:#61728a;margin:8px auto;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border:1px solid var(--border);border-radius:13px;padding:22px;box-shadow:0 5px 18px #102b5508}
+.card h3{color:var(--navy);margin:8px 0}
+.card p{margin:7px 0;color:#53647b}
+.symbol{font-size:29px}
+.alt{background:#edf3fb}
+.highlight{background:#e9f3ff;border-left:4px solid var(--blue);padding:18px 20px;border-radius:8px;margin-top:22px}
+.number{display:inline-flex;width:32px;height:32px;background:#e4f1ff;color:var(--blue);border-radius:50%;align-items:center;justify-content:center;font-weight:bold}
+.scenario{background:white;border:1px solid var(--border);border-radius:13px;padding:24px;margin:18px 0}
+.scenario h3{color:var(--navy);margin-top:0}
+.choice-list{display:grid;gap:9px;margin-top:15px}
+.choice{ text-align:left;padding:13px 15px;border:1px solid var(--border);background:#f7faff;color:var(--text);border-radius:8px;cursor:pointer;font-size:14px}
+.choice:hover{border-color:var(--blue);background:#eaf4ff}
+.feedback{margin-top:12px;font-weight:bold}
+.correct{color:#16865b}.wrong{color:#c74646}
+.quiz-box{background:white;max-width:780px;margin:auto;padding:28px;border-radius:15px;box-shadow:0 5px 22px #102b5510}
+.progress-bg{height:8px;background:#e7edf5;border-radius:10px;margin:15px 0}
+.progress{height:8px;background:var(--blue);border-radius:10px;width:0%}
+.quiz-options{display:grid;gap:10px;margin-top:20px}
+.quiz-options button{padding:13px;border:1px solid var(--border);background:#f7faff;border-radius:8px;text-align:left;cursor:pointer;color:var(--text);font-size:15px}
+.quiz-options button:hover{border-color:var(--blue)}
+.action{background:var(--blue);color:white;border:0;padding:11px 22px;border-radius:8px;cursor:pointer;font-weight:bold;margin-top:16px}
+.action:hover{background:var(--navy)}
+.action:disabled{opacity:.5;cursor:not-allowed}
+.result{text-align:center;padding:20px}
+.result strong{font-size:35px;color:var(--blue)}
+.help-card{background:var(--navy);color:white;border-radius:14px;padding:27px}
+.help-card p{color:#e0ecfa}
+.help-card a{color:#9cdbff}
+footer{background:#0b2040;color:#d8e6f7;text-align:center;padding:28px 15px;font-size:13px}
+.small{font-size:13px;color:#61728a}
+@media(max-width:600px){.hero{padding:50px 6%}.hero h1{font-size:35px}.section-title h2{font-size:25px}nav a{font-size:11px;padding:7px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🛡️ SAFE CLICK</h1>
-  <p>An toàn số bắt đầu từ bạn</p>
+<div class="logo">SAFE <span>CLICK</span></div>
+<div class="header-note">NHẬN DIỆN NGUY CƠ – BẢO VỆ BẢN THÂN</div>
 </header>
 
 <nav>
-  <a href="#home">Trang chủ</a>
-  <a href="#risk">Nhận diện nguy cơ</a>
-  <a href="#skills">Kỹ năng</a>
-  <a href="#quiz">Kiểm tra</a>
-  <a href="#help">Trợ giúp</a>
+<a href="#home">Trang chủ</a>
+<a href="#about">Giới thiệu</a>
+<a href="#risk">Nhận diện nguy cơ</a>
+<a href="#skills">Kỹ năng</a>
+<a href="#scenario">Tình huống</a>
+<a href="#quiz">Kiểm tra</a>
+<a href="#help">Trợ giúp</a>
 </nav>
 
 <div class="hero" id="home">
-  <h2>Một cú nhấp thông minh – Một môi trường mạng an toàn</h2>
-  <p>
-    Nhận biết nguy cơ trên Internet, nâng cao kỹ năng tự bảo vệ
-    và biết cách tìm kiếm sự trợ giúp.
-  </p>
-  <a href="#risk">
-    <button>Khám phá ngay</button>
-  </a>
+<div class="hero-tag">CẨM NANG AN TOÀN SỐ DÀNH CHO HỌC SINH THPT</div>
+<h1>SAFE CLICK</h1>
+<p>Một cú nhấp chuột an toàn bắt đầu từ sự hiểu biết. Hãy trang bị kiến thức để nhận diện nguy cơ, bảo vệ thông tin cá nhân và biết cách tìm kiếm sự trợ giúp khi gặp vấn đề trên môi trường số.</p>
+<a class="hero-button" href="#risk">Khám phá ngay</a>
 </div>
 
-<section id="risk">
-  <h2>🔎 1. Nhận diện nguy cơ trên mạng</h2>
-  <p>Một số nguy cơ học sinh có thể gặp phải khi sử dụng Internet:</p>
-  <ul>
-    <li>Lừa đảo qua đường link và tin nhắn giả mạo.</li>
-    <li>Đánh cắp thông tin cá nhân.</li>
-    <li>Bắt nạt và quấy rối trên mạng.</li>
-    <li>Tài khoản giả mạo và nội dung độc hại.</li>
-  </ul>
-  <p><strong>Hãy cảnh giác:</strong> Không vội tin, nhấn vào đường link hoặc cung cấp thông tin khi chưa xác minh.</p>
+<main class="container">
+
+<section id="about">
+<div class="section-title">
+<h2>01. Giới thiệu dự án</h2>
+<p>SAFE CLICK hướng đến việc nâng cao nhận thức và năng lực tự bảo vệ của học sinh trong môi trường số.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="symbol">🎯</div><h3>Mục tiêu</h3><p>Giúp học sinh nhận biết những nguy cơ thường gặp khi sử dụng Internet và mạng xã hội.</p></div>
+<div class="card"><div class="symbol">🛡️</div><h3>Định hướng</h3><p>Hình thành thói quen sử dụng Internet có trách nhiệm, chủ động phòng tránh và xử lý rủi ro.</p></div>
+<div class="card"><div class="symbol">💻</div><h3>Ứng dụng công nghệ</h3><p>Xây dựng website cung cấp kiến thức, tình huống tương tác và bài kiểm tra trực tuyến.</p></div>
+</div>
+<div class="highlight"><b>Thông điệp:</b> Không chỉ biết nguy cơ, mỗi học sinh cần biết cách hành động và tìm kiếm sự trợ giúp đúng lúc.</div>
+</section>
+
+<section id="risk" class="alt">
+<div class="section-title">
+<h2>02. Nhận diện nguy cơ trên môi trường số</h2>
+<p>Những tình huống học sinh có thể gặp khi sử dụng mạng xã hội và Internet.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="symbol">🎣</div><h3>1. Lừa đảo trực tuyến</h3><p>Tin nhắn giả mạo thông báo trúng thưởng, yêu cầu chuyển tiền hoặc cung cấp thông tin cá nhân.</p><p><b>Dấu hiệu:</b> Thúc giục hành động nhanh, đường link lạ, lời hứa nhận quà bất thường.</p></div>
+<div class="card"><div class="symbol">🎭</div><h3>2. Giả mạo danh tính</h3><p>Kẻ xấu sử dụng hình ảnh hoặc tài khoản của người khác để tạo lòng tin và thực hiện hành vi lừa đảo.</p><p><b>Dấu hiệu:</b> Tài khoản bất thường, lời nhắn khác lạ, yêu cầu giữ bí mật.</p></div>
+<div class="card"><div class="symbol">💬</div><h3>3. Bắt nạt trên mạng</h3><p>Hành vi xúc phạm, chế giễu, đe dọa hoặc lan truyền thông tin gây tổn thương cho người khác.</p><p><b>Dấu hiệu:</b> Bình luận công kích, tin nhắn quấy rối, bài đăng bêu xấu.</p></div>
+<div class="card"><div class="symbol">🔓</div><h3>4. Rò rỉ thông tin cá nhân</h3><p>Chia sẻ quá nhiều thông tin khiến người khác có thể lợi dụng để xâm phạm quyền riêng tư.</p><p><b>Dấu hiệu:</b> Yêu cầu mật khẩu, mã xác thực, địa chỉ hoặc thông tin riêng tư.</p></div>
+<div class="card"><div class="symbol">🔗</div><h3>5. Liên kết độc hại</h3><p>Đường dẫn dẫn đến trang web giả mạo hoặc nội dung không an toàn.</p><p><b>Dấu hiệu:</b> Địa chỉ trang web đáng ngờ, yêu cầu đăng nhập bất thường.</p></div>
+<div class="card"><div class="symbol">📰</div><h3>6. Tin giả và thông tin sai lệch</h3><p>Nội dung chưa được kiểm chứng có thể gây hiểu lầm và khiến người đọc đưa ra quyết định sai.</p><p><b>Dấu hiệu:</b> Tiêu đề giật gân, không có nguồn đáng tin cậy, thông tin thiếu căn cứ.</p></div>
+</div>
 </section>
 
 <section id="skills">
-  <h2>🔐 2. Kỹ năng tự bảo vệ</h2>
-  <ul>
-    <li>Sử dụng mật khẩu mạnh và bảo mật hai lớp.</li>
-    <li>Không chia sẻ thông tin cá nhân tùy tiện.</li>
-    <li>Kiểm tra nguồn thông tin trước khi truy cập.</li>
-    <li>Lưu bằng chứng và báo cáo khi gặp nguy cơ.</li>
-  </ul>
-  <p><strong>Nguyên tắc:</strong> Bình tĩnh – Kiểm tra – Bảo vệ – Tìm kiếm trợ giúp.</p>
+<div class="section-title"><h2>03. Kỹ năng tự bảo vệ</h2><p>Những nguyên tắc cần thiết khi tham gia môi trường số.</p></div>
+<div class="grid">
+<div class="card"><span class="number">1</span><h3>Bảo vệ tài khoản</h3><p>Sử dụng mật khẩu mạnh, không dùng chung mật khẩu và bật xác thực hai yếu tố khi có thể.</p></div>
+<div class="card"><span class="number">2</span><h3>Kiểm tra thông tin</h3><p>Không vội tin vào tin nhắn, đường link hoặc lời mời nhận quà. Kiểm tra nguồn trước khi thực hiện.</p></div>
+<div class="card"><span class="number">3</span><h3>Giữ riêng tư</h3><p>Không công khai mật khẩu, mã OTP, địa chỉ nhà, lịch trình cá nhân và thông tin nhạy cảm.</p></div>
+<div class="card"><span class="number">4</span><h3>Giao tiếp văn minh</h3><p>Tôn trọng người khác, không chia sẻ nội dung xúc phạm hoặc hình ảnh riêng tư khi chưa được đồng ý.</p></div>
+<div class="card"><span class="number">5</span><h3>Kiểm chứng trước khi chia sẻ</h3><p>Đọc kỹ nội dung, kiểm tra nguồn tin và đối chiếu với những nguồn đáng tin cậy.</p></div>
+<div class="card"><span class="number">6</span><h3>Biết tìm kiếm trợ giúp</h3><p>Khi gặp nguy cơ, hãy lưu lại thông tin cần thiết và trao đổi với người lớn đáng tin cậy.</p></div>
+</div>
+<div class="highlight"><b>Nguyên tắc 3 KHÔNG:</b> Không vội tin – Không tùy tiện chia sẻ – Không im lặng khi gặp nguy cơ.</div>
+</section>
+
+<section id="scenario" class="alt">
+<div class="section-title"><h2>04. Thử xử lý tình huống</h2><p>Chọn cách ứng xử phù hợp trong những tình huống giả định.</p></div>
+
+<div class="scenario">
+<h3>Tình huống 1: Tin nhắn trúng thưởng</h3>
+<p>Một tài khoản lạ thông báo bạn trúng điện thoại và yêu cầu truy cập đường link để nhập thông tin cá nhân.</p>
+<div class="choice-list">
+<button class="choice" onclick="scenarioAnswer(this,false,'Không nên cung cấp thông tin cho tài khoản chưa xác minh.')">A. Nhấn vào đường link và điền thông tin.</button>
+<button class="choice" onclick="scenarioAnswer(this,true,'Chính xác! Không nhấn link đáng ngờ và cần kiểm tra nguồn thông báo.')">B. Không nhấn link, kiểm tra nguồn và báo cáo tài khoản đáng ngờ.</button>
+<button class="choice" onclick="scenarioAnswer(this,false,'Chia sẻ đường link có thể khiến người khác gặp cùng nguy cơ.')">C. Chuyển tiếp tin nhắn cho bạn bè.</button>
+</div><div class="feedback"></div>
+</div>
+
+<div class="scenario">
+<h3>Tình huống 2: Bị xúc phạm trên mạng</h3>
+<p>Bạn phát hiện một bài đăng sử dụng hình ảnh của mình kèm những lời bình luận xúc phạm.</p>
+<div class="choice-list">
+<button class="choice" onclick="scenarioAnswer(this,false,'Đáp trả bằng lời lẽ xúc phạm có thể khiến sự việc nghiêm trọng hơn.')">A. Dùng lời lẽ nặng nề để đáp trả.</button>
+<button class="choice" onclick="scenarioAnswer(this,true,'Đúng! Hãy lưu bằng chứng, báo cáo nội dung và tìm người lớn đáng tin cậy hỗ trợ.')">B. Lưu bằng chứng, báo cáo và tìm người đáng tin cậy hỗ trợ.</button>
+<button class="choice" onclick="scenarioAnswer(this,false,'Bạn không cần tự chịu đựng một mình.')">C. Tự chịu đựng và không nói với ai.</button>
+</div><div class="feedback"></div>
+</div>
+
+<div class="scenario">
+<h3>Tình huống 3: Người lạ hỏi mã OTP</h3>
+<p>Một người tự nhận là nhân viên hỗ trợ tài khoản và yêu cầu bạn gửi mã OTP để xác minh.</p>
+<div class="choice-list">
+<button class="choice" onclick="scenarioAnswer(this,true,'Chính xác! Không chia sẻ mã OTP với bất kỳ ai.')">A. Không cung cấp mã, dừng trao đổi và kiểm tra kênh chính thức.</button>
+<button class="choice" onclick="scenarioAnswer(this,false,'Mã OTP là thông tin bảo mật, không được chia sẻ.')">B. Gửi mã vì họ tự nhận là nhân viên hỗ trợ.</button>
+<button class="choice" onclick="scenarioAnswer(this,false,'Không nên gửi mã OTP cho bất kỳ tài khoản nào.')">C. Gửi mã nếu họ nói tài khoản sẽ bị khóa.</button>
+</div><div class="feedback"></div>
+</div>
 </section>
 
 <section id="quiz">
-  <h2>📝 3. Kiểm tra kiến thức SAFE CLICK</h2>
-  <p>10 câu hỏi giúp bạn đánh giá kiến thức và kỹ năng an toàn số.</p>
-
-  <p id="progress">Câu 1/10</p>
-  <div id="question"></div>
-  <div id="options"></div>
-  <div id="feedback" hidden></div>
-  <button id="next" onclick="nextQuestion()" disabled>Tiếp theo</button>
-  <div id="result"></div>
-  <button id="retry" onclick="restart()" hidden>Làm lại bài kiểm tra</button>
+<div class="section-title"><h2>05. Kiểm tra kiến thức</h2><p>Trả lời 10 câu hỏi để tự đánh giá kiến thức về an toàn trên môi trường số.</p></div>
+<div class="quiz-box">
+<div id="quiz-start">
+<h3>📝 Bài kiểm tra SAFE CLICK</h3>
+<p>Bài kiểm tra gồm 10 câu hỏi trắc nghiệm. Mỗi câu có một đáp án đúng. Sau khi hoàn thành, bạn sẽ nhận được kết quả và lời giải thích.</p>
+<button class="action" onclick="startQuiz()">Bắt đầu kiểm tra</button>
+</div>
+<div id="quiz-play" hidden>
+<div style="display:flex;justify-content:space-between;gap:10px"><b id="question-number"></b><span id="score-label">Điểm: 0</span></div>
+<div class="progress-bg"><div class="progress" id="progress"></div></div>
+<h3 id="question"></h3>
+<div class="quiz-options" id="options"></div>
+<p class="feedback" id="quiz-feedback" aria-live="polite"></p>
+<button class="action" id="next-button" onclick="nextQuestion()" disabled>Câu tiếp theo</button>
+</div>
+<div id="quiz-result" class="result" hidden>
+<h3>Hoàn thành bài kiểm tra!</h3>
+<strong id="final-score"></strong>
+<p id="result-message"></p>
+<button class="action" onclick="restartQuiz()">Làm lại bài kiểm tra</button>
+</div>
+</div>
+<p class="small" style="text-align:center;margin-top:15px">Lưu ý: Kết quả chỉ phản ánh số câu trả lời đúng trong bài kiểm tra này.</p>
 </section>
 
-<section id="help">
-  <h2>🆘 4. Tìm kiếm sự trợ giúp</h2>
-  <p>Khi gặp nguy cơ trên môi trường số, đừng tự giải quyết một mình.</p>
-  <ul>
-    <li>Chia sẻ với cha mẹ hoặc thầy cô đáng tin cậy.</li>
-    <li>Lưu lại bằng chứng liên quan.</li>
-    <li>Sử dụng chức năng báo cáo và chặn tài khoản vi phạm.</li>
-    <li>Liên hệ Tổng đài bảo vệ trẻ em 111 khi cần hỗ trợ.</li>
-  </ul>
-  <p><strong>Hãy nhớ:</strong> Tìm kiếm sự trợ giúp là cách chủ động bảo vệ bản thân.</p>
+<section id="help" class="alt">
+<div class="section-title"><h2>06. Tìm kiếm sự trợ giúp</h2><p>Bạn không cần tự giải quyết mọi vấn đề trên Internet một mình.</p></div>
+<div class="grid">
+<div class="card"><div class="symbol">👨‍👩‍👧</div><h3>Trao đổi với người lớn</h3><p>Tìm đến cha mẹ, thầy cô, người giám hộ hoặc người mà bạn tin tưởng để được hỗ trợ.</p></div>
+<div class="card"><div class="symbol">📁</div><h3>Lưu giữ bằng chứng</h3><p>Lưu lại tin nhắn, đường link, tên tài khoản hoặc ảnh chụp màn hình khi cần báo cáo sự việc.</p></div>
+<div class="card"><div class="symbol">🚫</div><h3>Chặn và báo cáo</h3><p>Sử dụng chức năng chặn, báo cáo tài khoản hoặc nội dung vi phạm trên nền tảng.</p></div>
+</div>
+<div class="help-card" style="margin-top:22px">
+<h3>📞 Tổng đài bảo vệ trẻ em 111</h3>
+<p>Tổng đài quốc gia bảo vệ trẻ em tiếp nhận thông tin, tư vấn và hỗ trợ các vấn đề liên quan đến trẻ em. Khi cần, hãy nhờ người lớn đáng tin cậy cùng liên hệ.</p>
+<p><b>Website:</b> <a href="https://tongdai111.vn/" target="_blank" rel="noopener">tongdai111.vn</a></p>
+<p><b>Ghi nhớ:</b> Nếu gặp nguy cơ trên mạng, hãy dừng tương tác, bảo vệ thông tin cá nhân và tìm kiếm sự hỗ trợ phù hợp.</p>
+</div>
 </section>
+
+<section>
+<div class="section-title"><h2>07. Thông điệp SAFE CLICK</h2><p>Mỗi học sinh đều có thể góp phần xây dựng một môi trường số an toàn và văn minh.</p></div>
+<div class="card" style="text-align:center">
+<h2 style="color:var(--blue)">DỪNG LẠI – SUY NGHĨ – KIỂM TRA – HÀNH ĐỘNG</h2>
+<p>Hãy là người sử dụng Internet thông minh, có trách nhiệm và biết bảo vệ chính mình.</p>
+</div>
+</section>
+
+</main>
 
 <footer>
-  <strong>SAFE CLICK</strong>
-  <p>Học cách an toàn – Chủ động bảo vệ bản thân trên không gian số.</p>
-  <p>© 2026 SAFE CLICK</p>
+<b>SAFE CLICK – AN TOÀN TRÊN MÔI TRƯỜNG SỐ</b>
+<p>Sản phẩm website phục vụ hoạt động nghiên cứu khoa học kỹ thuật dành cho học sinh THPT.</p>
+<p>© 2026 SAFE CLICK</p>
 </footer>
 
 <script>
-const questions = [
-{
-q:"Khi nhận được đường link lạ từ người không quen, em nên làm gì?",
-a:["Nhấn vào xem thử","Chia sẻ cho bạn bè","Không truy cập và kiểm tra nguồn gửi","Tải tệp đính kèm"],
-c:2,e:"Không truy cập đường link đáng ngờ. Hãy kiểm tra người gửi và nguồn thông tin."
-},
-{
-q:"Nếu có người lạ yêu cầu cung cấp mật khẩu, em nên:",
-a:["Cung cấp nếu họ nói là nhân viên hỗ trợ","Từ chối và báo người đáng tin cậy","Gửi mật khẩu để xác minh","Hỏi bạn bè rồi gửi"],
-c:1,e:"Không chia sẻ mật khẩu với bất kỳ ai."
-},
-{
-q:"Dấu hiệu nào có thể cho thấy một tài khoản đang giả mạo?",
-a:["Có thông tin rõ ràng","Có lịch sử hoạt động lâu năm","Yêu cầu chuyển tiền hoặc cung cấp thông tin bất thường","Có nhiều bài đăng"],
-c:2,e:"Yêu cầu tiền hoặc dữ liệu cá nhân bất thường là dấu hiệu cần cảnh giác."
-},
-{
-q:"Khi bị người khác xúc phạm trên mạng, em nên:",
-a:["Chửi lại","Lưu bằng chứng và tìm người hỗ trợ","Đăng thông tin cá nhân của họ","Tranh cãi liên tục"],
-c:1,e:"Hãy bình tĩnh, lưu bằng chứng, chặn và báo cáo tài khoản vi phạm."
-},
-{
-q:"Mật khẩu an toàn nên như thế nào?",
-a:["Ngày sinh của bản thân","12345678","Kết hợp chữ, số và ký tự khó đoán","Tên của mình"],
-c:2,e:"Mật khẩu mạnh nên dài, khó đoán và không sử dụng chung cho nhiều tài khoản."
-},
-{
-q:"Khi phát hiện bạn bị bắt nạt trên mạng, em nên:",
-a:["Chia sẻ bài viết cho mọi người xem","Cổ vũ người bắt nạt","Hỗ trợ bạn và báo người có trách nhiệm","Bình luận chế giễu"],
-c:2,e:"Hãy hỗ trợ người bị ảnh hưởng, không phát tán nội dung bắt nạt và báo người có trách nhiệm."
-},
-{
-q:"Vì sao không nên công khai địa chỉ nhà và số điện thoại?",
-a:["Vì mất lượt tương tác","Vì có thể bị lợi dụng thông tin cá nhân","Vì không đăng được ảnh","Vì tài khoản sẽ tự khóa"],
-c:1,e:"Thông tin cá nhân có thể bị sử dụng vào mục đích xấu nếu bị lộ."
-},
-{
-q:"Khi nghi ngờ tài khoản bị xâm nhập, em nên:",
-a:["Tiếp tục sử dụng bình thường","Đổi mật khẩu và kiểm tra bảo mật","Đưa tài khoản cho bạn bè","Bỏ qua"],
-c:1,e:"Hãy đổi mật khẩu từ thiết bị an toàn, kiểm tra thiết bị đăng nhập và bật xác thực hai lớp."
-},
-{
-q:"Khi gặp nội dung độc hại trên Internet, em nên:",
-a:["Chia sẻ rộng rãi","Bình luận tranh cãi","Báo cáo nội dung và tìm kiếm sự hỗ trợ","Phát tán cho bạn bè"],
-c:2,e:"Không tiếp tục lan truyền nội dung độc hại. Hãy báo cáo và tìm người hỗ trợ."
-},
-{
-q:"Tìm kiếm sự trợ giúp khi gặp nguy cơ trên mạng có ý nghĩa gì?",
-a:["Làm vấn đề nghiêm trọng hơn","Giúp giải quyết nguy cơ và bảo vệ bản thân","Khiến mất quyền sử dụng Internet","Không có tác dụng"],
-c:1,e:"Tìm kiếm sự trợ giúp đúng lúc giúp em xử lý nguy cơ an toàn và hiệu quả hơn."
-}
+const questions=[
+{q:"Khi nhận được đường link lạ từ người không quen, bạn nên làm gì?",a:["Nhấn vào để xem","Chuyển tiếp cho bạn bè","Không vội truy cập và kiểm tra nguồn gửi"],c:2,e:"Đường link lạ có thể dẫn đến trang giả mạo hoặc nội dung không an toàn."},
+{q:"Thông tin nào sau đây không nên chia sẻ công khai?",a:["Sở thích đọc sách","Mã OTP và mật khẩu","Tên một bộ phim yêu thích"],c:1,e:"Mã OTP và mật khẩu là thông tin bảo mật cần được giữ riêng."},
+{q:"Khi bị xúc phạm trên mạng, lựa chọn phù hợp là gì?",a:["Lưu bằng chứng, báo cáo và tìm hỗ trợ","Đăng bài xúc phạm lại","Chia sẻ thông tin cá nhân của người kia"],c:0,e:"Lưu bằng chứng và tìm người đáng tin cậy hỗ trợ là cách xử lý an toàn."},
+{q:"Dấu hiệu nào có thể cho thấy một tin nhắn là lừa đảo?",a:["Có nguồn gửi rõ ràng","Yêu cầu cung cấp mã xác thực và thúc giục gấp","Thông báo từ kênh chính thức đã xác minh"],c:1,e:"Sự thúc giục và yêu cầu mã xác thực là dấu hiệu cần cảnh giác."},
+{q:"Mật khẩu an toàn nên như thế nào?",a:["Dùng ngày sinh","Dùng 123456","Dài, khó đoán và không dùng chung"],c:2,e:"Mật khẩu dài, khó đoán và riêng biệt giúp tăng bảo mật tài khoản."},
+{q:"Khi thấy tin tức gây sốc trên mạng, bạn nên làm gì?",a:["Chia sẻ ngay","Kiểm tra nguồn và đối chiếu thông tin","Tin ngay vì nhiều người đăng"],c:1,e:"Cần kiểm chứng thông tin trước khi tin tưởng hoặc chia sẻ."},
+{q:"Nếu một người lạ yêu cầu gửi ảnh riêng tư, bạn nên làm gì?",a:["Từ chối và tìm sự hỗ trợ nếu cảm thấy không an toàn","Gửi để làm quen","Làm theo vì sợ họ giận"],c:0,e:"Bạn có quyền từ chối. Hãy trao đổi với người lớn đáng tin cậy khi bị gây áp lực."},
+{q:"Khi tài khoản có dấu hiệu bị xâm nhập, bạn nên làm gì?",a:["Bỏ qua","Thông báo mật khẩu cho bạn bè","Đổi mật khẩu qua kênh chính thức và kiểm tra bảo mật"],c:2,e:"Cần nhanh chóng bảo vệ tài khoản và kiểm tra các thiết lập bảo mật."},
+{q:"Khi gặp vấn đề nghiêm trọng trên mạng, ai có thể hỗ trợ?",a:["Người lớn đáng tin cậy, thầy cô hoặc cơ quan hỗ trợ phù hợp","Chỉ người lạ trên mạng","Không ai cả"],c:0,e:"Tìm kiếm sự trợ giúp là hành động cần thiết."},
+{q:"Thông điệp quan trọng nhất của SAFE CLICK là gì?",a:["Không sử dụng Internet","Sử dụng Internet an toàn, có hiểu biết và trách nhiệm","Tin tưởng mọi nội dung trên mạng"],c:1,e:"SAFE CLICK khuyến khích nhận diện nguy cơ, tự bảo vệ và tìm kiếm trợ giúp."}
 ];
 
-let current = 0;
-let score = 0;
-let answered = false;
+let current=0,score=0,answered=false;
 
-function showQuestion() {
-  answered = false;
-  const q = questions[current];
-
-  document.getElementById("progress").textContent =
-    `Câu ${current + 1}/10`;
-
-  document.getElementById("question").innerHTML =
-    `<h3>${q.q}</h3>`;
-
-  document.getElementById("options").innerHTML = "";
-  document.getElementById("feedback").hidden = true;
-  document.getElementById("next").disabled = true;
-  document.getElementById("next").textContent = "Tiếp theo";
-
-  q.a.forEach((answer, i) => {
-    const btn = document.createElement("button");
-    btn.className = "option";
-    btn.textContent = String.fromCharCode(65 + i) + ". " + answer;
-    btn.onclick = () => chooseAnswer(i);
-    document.getElementById("options").appendChild(btn);
-  });
-}
-
-function chooseAnswer(i) {
-  if (answered) return;
-  answered = true;
-
-  const q = questions[current];
-  const buttons = document.querySelectorAll(".option");
-
-  buttons.forEach((b, j) => {
-    b.disabled = true;
-    if (j === q.c) b.classList.add("correct");
-    if (j === i && i !== q.c) b.classList.add("wrong");
-  });
-
-  if (i === q.c) score++;
-
-  const feedback = document.getElementById("feedback");
-  feedback.hidden = false;
-  feedback.textContent =
-    (i === q.c ? "✅ Chính xác! " : "❌ Chưa chính xác. ") + q.e;
-
-  document.getElementById("next").disabled = false;
-  document.getElementById("next").textContent =
-    current === questions.length - 1 ? "Xem kết quả" : "Tiếp theo";
-}
-
-function nextQuestion() {
-  if (!answered) return;
-
-  current++;
-
-  if (current < questions.length) {
-    showQuestion();
-  } else {
-    document.getElementById("question").innerHTML = "";
-    document.getElementById("options").innerHTML = "";
-    document.getElementById("progress").textContent =
-      "Hoàn thành bài kiểm tra";
-    document.getElementById("feedback").hidden = true;
-    document.getElementById("next").hidden = true;
-
-    document.getElementById("result").textContent =
-      `🎉 Bạn đạt ${score}/10 điểm! ` +
-      (score >= 8
-        ? "Rất tốt! Bạn có kiến thức an toàn số khá vững."
-        : score >= 5
-        ? "Khá tốt! Hãy tiếp tục rèn luyện kỹ năng an toàn số."
-        : "Hãy tìm hiểu thêm các kỹ năng bảo vệ bản thân trên Internet.");
-
-    document.getElementById("retry").hidden = false;
-  }
-}
-
-function restart() {
-  current = 0;
-  score = 0;
-
-  document.getElementById("result").textContent = "";
-  document.getElementById("next").hidden = false;
-  document.getElementById("retry").hidden = true;
-
-  showQuestion();
-}
-
+function startQuiz(){
+current=0;score=0;
+document.getElementById("quiz-start").hidden=true;
+document.getElementById("quiz-result").hidden=true;
+document.getElementById("quiz-play").hidden=false;
 showQuestion();
+}
+function showQuestion(){
+answered=false;
+const item=questions[current];
+document.getElementById("question-number").textContent="Câu "+(current+1)+" / "+questions.length;
+document.getElementById("score-label").textContent="Điểm: "+score;
+document.getElementById("question").textContent=item.q;
+document.getElementById("progress").style.width=(current/questions.length*100)+"%";
+document.getElementById("quiz-feedback").textContent="";
+document.getElementById("next-button").disabled=true;
+document.getElementById("next-button").textContent=current===questions.length-1?"Xem kết quả":"Câu tiếp theo";
+const area=document.getElementById("options");
+area.innerHTML="";
+item.a.forEach((answer,index)=>{
+const button=document.createElement("button");
+button.textContent=String.fromCharCode(65+index)+". "+answer;
+button.onclick=()=>chooseAnswer(index,button);
+area.appendChild(button);
+});
+}
+function chooseAnswer(index,button){
+if(answered)return;
+answered=true;
+const item=questions[current];
+const buttons=document.querySelectorAll("#options button");
+buttons.forEach(b=>b.disabled=true);
+const feedback=document.getElementById("quiz-feedback");
+if(index===item.c){
+score++;
+button.style.borderColor="#16865b";
+button.style.background="#e9f8f0";
+feedback.textContent="✓ Chính xác! "+item.e;
+feedback.className="feedback correct";
+}else{
+button.style.borderColor="#c74646";
+button.style.background="#fff0f0";
+buttons[item.c].style.borderColor="#16865b";
+buttons[item.c].style.background="#e9f8f0";
+feedback.textContent="Chưa chính xác. "+item.e;
+feedback.className="feedback wrong";
+}
+document.getElementById("score-label").textContent="Điểm: "+score;
+document.getElementById("next-button").disabled=false;
+}
+function nextQuestion(){
+if(!answered)return;
+current++;
+if(current<questions.length)showQuestion();
+else showResult();
+}
+function showResult(){
+document.getElementById("quiz-play").hidden=true;
+document.getElementById("quiz-result").hidden=false;
+document.getElementById("final-score").textContent=score+"/10";
+let message="";
+if(score>=9)message="Rất tốt! Bạn đã nắm khá vững những kiến thức cơ bản về an toàn số.";
+else if(score>=7)message="Khá tốt! Hãy tiếp tục củng cố những kiến thức còn chưa chắc chắn.";
+else if(score>=5)message="Bạn đã có một số kiến thức nền tảng. Hãy xem lại các phần hướng dẫn để hiểu rõ hơn.";
+else message="Hãy đọc lại các nội dung của SAFE CLICK và thử sức một lần nữa nhé!";
+document.getElementById("result-message").textContent=message;
+}
+function restartQuiz(){
+document.getElementById("quiz-result").hidden=true;
+document.getElementById("quiz-start").hidden=false;
+document.getElementById("progress").style.width="0%";
+}
+function scenarioAnswer(button,isCorrect,message){
+const parent=button.closest(".scenario");
+if(parent.dataset.answered==="true")return;
+parent.dataset.answered="true";
+const feedback=parent.querySelector(".feedback");
+feedback.textContent=(isCorrect?"✓ ":"✗ ")+message;
+feedback.className="feedback "+(isCorrect?"correct":"wrong");
+parent.querySelectorAll(".choice").forEach(item=>item.disabled=true);
+}
 </script>
-
 </body>
 </html>
