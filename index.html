@@ -4,111 +4,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192e58">
 <title>SAFE CLICK - An toàn số</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5fc;color:#192e58}
-header{background:#192e58;color:white;text-align:center;padding:28px 12px}
-header h1{font-size:32px;margin:5px}
-nav{background:#294c83;padding:16px;text-align:center}
-nav a{color:white;text-decoration:none;margin:9px;font-weight:bold}
-.hero{text-align:center;padding:55px 20px;background:#dce8ff}
-.hero h2{font-size:30px}
-.hero p{font-size:18px;line-height:1.7}
-section{max-width:850px;margin:25px auto;padding:25px;background:white;border-radius:18px}
-h2{color:#294c83}
-button{background:#3563df;color:white;border:0;padding:13px 22px;border-radius:10px;font-size:16px;cursor:pointer}
-button:disabled{opacity:.5}
-.option{display:block;width:100%;text-align:left;background:#edf3ff;color:#192e58;margin:10px 0;border:2px solid transparent}
-.option.selected{border-color:#3563df;background:#dce8ff}
-.option.correct{background:#d7f5df;border-color:#269b50}
-.option.wrong{background:#ffe0e0;border-color:#d34b4b}
-#feedback{padding:14px;background:#f1f5fc;border-radius:10px;margin:15px 0;line-height:1.6}
-#result{font-size:20px;font-weight:bold;text-align:center}
-footer{text-align:center;padding:25px;background:#192e58;color:white}
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5fc;
+  color: #192e58;
+  line-height: 1.6;
+}
+
+header {
+  background: #192e58;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  font-size: 34px;
+  margin: 5px;
+}
+
+header p {
+  margin: 5px;
+}
+
+nav {
+  background: #294c83;
+  padding: 12px 8px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 8px #0002;
+}
+
+nav a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 9px 10px;
+  margin: 3px;
+  border-radius: 8px;
+}
+
+nav a:hover,
+nav a:focus {
+  background: #456da9;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 20px;
+  background: #dce8ff;
+}
+
+.hero h2 {
+  font-size: 29px;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 17px;
+  max-width: 700px;
+  margin: 15px auto 25px;
+}
+
+section {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #192e5810;
+  scroll-margin-top: 90px;
+}
+
+h2 {
+  color: #294c83;
+}
+
+li {
+  margin: 10px 0;
+}
+
+button {
+  background: #3563df;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #edf3ff;
+  color: #192e58;
+  margin: 10px 0;
+  border: 2px solid transparent;
+}
+
+.option.correct {
+  background: #d7f5df;
+  border-color: #269b50;
+}
+
+.option.wrong {
+  background: #ffe0e0;
+  border-color: #d34b4b;
+}
+
+#feedback {
+  padding: 14px;
+  background: #f1f5fc;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+#result {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #192e58;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    padding: 7px 3px;
+  }
+
+  nav a {
+    font-size: 13px;
+    padding: 8px 6px;
+    margin: 2px;
+  }
+
+  .hero {
+    padding: 35px 15px;
+  }
+
+  .hero h2 {
+    font-size: 23px;
+  }
+
+  section {
+    margin: 15px 10px;
+    padding: 20px 16px;
+  }
+}
 </style>
 </head>
-<script>
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', function(e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  });
-});
-</script>  
+
 <body>
 
 <header>
-<h1>🛡️ SAFE CLICK</h1>
-<p>An toàn số bắt đầu từ bạn</p>
+  <h1>🛡️ SAFE CLICK</h1>
+  <p>An toàn số bắt đầu từ bạn</p>
 </header>
 
-
 <nav>
-<a href="#home">Trang chủ</a>
-<a href="#risk">Nhận diện nguy cơ</a>
-<a href="#skills">Kỹ năng</a>
-<a href="#quiz">Kiểm tra</a>
-<a href="#help">Trợ giúp</a>
+  <a href="#home">Trang chủ</a>
+  <a href="#risk">Nhận diện nguy cơ</a>
+  <a href="#skills">Kỹ năng</a>
+  <a href="#quiz">Kiểm tra</a>
+  <a href="#help">Trợ giúp</a>
 </nav>
+
 <div class="hero" id="home">
-<h2>Một cú nhấp thông minh – Một môi trường mạng an toàn</h2>
-<p>Nhận biết nguy cơ trên Internet, nâng cao kỹ năng tự bảo vệ và biết cách tìm kiếm sự trợ giúp.</p>
-<a href="#quiz"><button>Khám phá ngay</button></a>
+  <h2>Một cú nhấp thông minh – Một môi trường mạng an toàn</h2>
+  <p>
+    Nhận biết nguy cơ trên Internet, nâng cao kỹ năng tự bảo vệ
+    và biết cách tìm kiếm sự trợ giúp.
+  </p>
+  <a href="#risk">
+    <button>Khám phá ngay</button>
+  </a>
 </div>
 
 <section id="risk">
-<h2>🔎 1. Nhận diện nguy cơ trên mạng</h2>
-<ul>
-<li>Lừa đảo qua đường link và tin nhắn giả mạo.</li>
-<li>Đánh cắp thông tin cá nhân.</li>
-<li>Bắt nạt và quấy rối trên mạng.</li>
-<li>Tài khoản giả mạo và nội dung độc hại.</li>
-</ul>
+  <h2>🔎 1. Nhận diện nguy cơ trên mạng</h2>
+  <p>Một số nguy cơ học sinh có thể gặp phải khi sử dụng Internet:</p>
+  <ul>
+    <li>Lừa đảo qua đường link và tin nhắn giả mạo.</li>
+    <li>Đánh cắp thông tin cá nhân.</li>
+    <li>Bắt nạt và quấy rối trên mạng.</li>
+    <li>Tài khoản giả mạo và nội dung độc hại.</li>
+  </ul>
+  <p><strong>Hãy cảnh giác:</strong> Không vội tin, nhấn vào đường link hoặc cung cấp thông tin khi chưa xác minh.</p>
 </section>
 
 <section id="skills">
-<h2>🔐 2. Kỹ năng tự bảo vệ</h2>
-<ul>
-<li>Sử dụng mật khẩu mạnh và bảo mật hai lớp.</li>
-<li>Không chia sẻ thông tin cá nhân tùy tiện.</li>
-<li>Kiểm tra nguồn thông tin trước khi truy cập.</li>
-<li>Lưu bằng chứng và báo cáo khi gặp nguy cơ.</li>
-</ul>
+  <h2>🔐 2. Kỹ năng tự bảo vệ</h2>
+  <ul>
+    <li>Sử dụng mật khẩu mạnh và bảo mật hai lớp.</li>
+    <li>Không chia sẻ thông tin cá nhân tùy tiện.</li>
+    <li>Kiểm tra nguồn thông tin trước khi truy cập.</li>
+    <li>Lưu bằng chứng và báo cáo khi gặp nguy cơ.</li>
+  </ul>
+  <p><strong>Nguyên tắc:</strong> Bình tĩnh – Kiểm tra – Bảo vệ – Tìm kiếm trợ giúp.</p>
 </section>
 
 <section id="quiz">
-<h2>📝 3. Kiểm tra kiến thức SAFE CLICK</h2>
-<p>10 câu hỏi giúp bạn đánh giá kiến thức và kỹ năng an toàn số.</p>
-<p id="progress">Câu 1/10</p>
-<div id="question"></div>
-<div id="options"></div>
-<div id="feedback" hidden></div>
-<button id="next" onclick="nextQuestion()" disabled>Tiếp theo</button>
-<div id="result"></div>
-<button id="retry" onclick="restart()" hidden>Làm lại bài kiểm tra</button>
+  <h2>📝 3. Kiểm tra kiến thức SAFE CLICK</h2>
+  <p>10 câu hỏi giúp bạn đánh giá kiến thức và kỹ năng an toàn số.</p>
+
+  <p id="progress">Câu 1/10</p>
+  <div id="question"></div>
+  <div id="options"></div>
+  <div id="feedback" hidden></div>
+  <button id="next" onclick="nextQuestion()" disabled>Tiếp theo</button>
+  <div id="result"></div>
+  <button id="retry" onclick="restart()" hidden>Làm lại bài kiểm tra</button>
 </section>
 
 <section id="help">
-<h2>🆘 4. Tìm kiếm sự trợ giúp</h2>
-<p>Khi gặp nguy cơ trên môi trường số, đừng tự giải quyết một mình.</p>
-<ul>
-<li>Chia sẻ với cha mẹ hoặc thầy cô đáng tin cậy.</li>
-<li>Lưu lại bằng chứng liên quan.</li>
-<li>Sử dụng chức năng báo cáo và chặn tài khoản vi phạm.</li>
-<li>Liên hệ Tổng đài bảo vệ trẻ em 111 khi cần hỗ trợ.</li>
-</ul>
+  <h2>🆘 4. Tìm kiếm sự trợ giúp</h2>
+  <p>Khi gặp nguy cơ trên môi trường số, đừng tự giải quyết một mình.</p>
+  <ul>
+    <li>Chia sẻ với cha mẹ hoặc thầy cô đáng tin cậy.</li>
+    <li>Lưu lại bằng chứng liên quan.</li>
+    <li>Sử dụng chức năng báo cáo và chặn tài khoản vi phạm.</li>
+    <li>Liên hệ Tổng đài bảo vệ trẻ em 111 khi cần hỗ trợ.</li>
+  </ul>
+  <p><strong>Hãy nhớ:</strong> Tìm kiếm sự trợ giúp là cách chủ động bảo vệ bản thân.</p>
 </section>
 
 <footer>
-<strong>SAFE CLICK</strong>
-<p>Học cách an toàn – Chủ động bảo vệ bản thân trên không gian số.</p>
+  <strong>SAFE CLICK</strong>
+  <p>Học cách an toàn – Chủ động bảo vệ bản thân trên không gian số.</p>
+  <p>© 2026 SAFE CLICK</p>
 </footer>
 
 <script>
@@ -121,7 +279,7 @@ c:2,e:"Không truy cập đường link đáng ngờ. Hãy kiểm tra người g
 {
 q:"Nếu có người lạ yêu cầu cung cấp mật khẩu, em nên:",
 a:["Cung cấp nếu họ nói là nhân viên hỗ trợ","Từ chối và báo người đáng tin cậy","Gửi mật khẩu để xác minh","Hỏi bạn bè rồi gửi"],
-c:1,e:"Không chia sẻ mật khẩu với bất kỳ ai. Nhân viên hỗ trợ cũng không cần mật khẩu của bạn."
+c:1,e:"Không chia sẻ mật khẩu với bất kỳ ai."
 },
 {
 q:"Dấu hiệu nào có thể cho thấy một tài khoản đang giả mạo?",
@@ -165,70 +323,99 @@ c:1,e:"Tìm kiếm sự trợ giúp đúng lúc giúp em xử lý nguy cơ an to
 }
 ];
 
-let current=0,score=0,answered=false;
+let current = 0;
+let score = 0;
+let answered = false;
 
-function showQuestion(){
-answered=false;
-const q=questions[current];
-document.getElementById("progress").textContent=`Câu ${current+1}/10`;
-document.getElementById("question").innerHTML=`<h3>${q.q}</h3>`;
-document.getElementById("options").innerHTML="";
-document.getElementById("feedback").hidden=true;
-document.getElementById("next").disabled=true;
+function showQuestion() {
+  answered = false;
+  const q = questions[current];
 
-q.a.forEach((answer,i)=>{
-const btn=document.createElement("button");
-btn.className="option";
-btn.textContent=String.fromCharCode(65+i)+". "+answer;
-btn.onclick=()=>chooseAnswer(i);
-document.getElementById("options").appendChild(btn);
-});
+  document.getElementById("progress").textContent =
+    `Câu ${current + 1}/10`;
+
+  document.getElementById("question").innerHTML =
+    `<h3>${q.q}</h3>`;
+
+  document.getElementById("options").innerHTML = "";
+  document.getElementById("feedback").hidden = true;
+  document.getElementById("next").disabled = true;
+  document.getElementById("next").textContent = "Tiếp theo";
+
+  q.a.forEach((answer, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = String.fromCharCode(65 + i) + ". " + answer;
+    btn.onclick = () => chooseAnswer(i);
+    document.getElementById("options").appendChild(btn);
+  });
 }
 
-function chooseAnswer(i){
-if(answered)return;
-answered=true;
-const q=questions[current];
-const buttons=document.querySelectorAll(".option");
-buttons.forEach((b,j)=>{
-b.disabled=true;
-if(j===q.c)b.classList.add("correct");
-if(j===i && i!==q.c)b.classList.add("wrong");
-});
-if(i===q.c)score++;
-const feedback=document.getElementById("feedback");
-feedback.hidden=false;
-feedback.innerHTML=(i===q.c?"✅ Chính xác!":"❌ Chưa chính xác.")+"<br>"+q.e;
-document.getElementById("next").disabled=false;
-document.getElementById("next").textContent=current===9?"Xem kết quả":"Tiếp theo";
+function chooseAnswer(i) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const buttons = document.querySelectorAll(".option");
+
+  buttons.forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.c) b.classList.add("correct");
+    if (j === i && i !== q.c) b.classList.add("wrong");
+  });
+
+  if (i === q.c) score++;
+
+  const feedback = document.getElementById("feedback");
+  feedback.hidden = false;
+  feedback.textContent =
+    (i === q.c ? "✅ Chính xác! " : "❌ Chưa chính xác. ") + q.e;
+
+  document.getElementById("next").disabled = false;
+  document.getElementById("next").textContent =
+    current === questions.length - 1 ? "Xem kết quả" : "Tiếp theo";
 }
 
-function nextQuestion(){
-if(!answered)return;
-current++;
-if(current<questions.length){
-showQuestion();
-}else{
-document.getElementById("question").innerHTML="";
-document.getElementById("options").innerHTML="";
-document.getElementById("progress").textContent="Hoàn thành bài kiểm tra";
-document.getElementById("feedback").hidden=true;
-document.getElementById("next").hidden=true;
-document.getElementById("result").innerHTML=
-`🎉 Bạn đạt ${score}/10 điểm!<br><br>`+
-(score>=8?"Rất tốt! Bạn có kiến thức an toàn số khá vững.":score>=5?"Khá tốt! Hãy tiếp tục rèn luyện kỹ năng an toàn số.":"Hãy tìm hiểu thêm các kỹ năng bảo vệ bản thân trên Internet.");
-document.getElementById("retry").hidden=false;
-}
+function nextQuestion() {
+  if (!answered) return;
+
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("question").innerHTML = "";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("progress").textContent =
+      "Hoàn thành bài kiểm tra";
+    document.getElementById("feedback").hidden = true;
+    document.getElementById("next").hidden = true;
+
+    document.getElementById("result").textContent =
+      `🎉 Bạn đạt ${score}/10 điểm! ` +
+      (score >= 8
+        ? "Rất tốt! Bạn có kiến thức an toàn số khá vững."
+        : score >= 5
+        ? "Khá tốt! Hãy tiếp tục rèn luyện kỹ năng an toàn số."
+        : "Hãy tìm hiểu thêm các kỹ năng bảo vệ bản thân trên Internet.");
+
+    document.getElementById("retry").hidden = false;
+  }
 }
 
-function restart(){
-current=0;score=0;
-document.getElementById("result").innerHTML="";
-document.getElementById("next").hidden=false;
-document.getElementById("retry").hidden=true;
-showQuestion();
+function restart() {
+  current = 0;
+  score = 0;
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("next").hidden = false;
+  document.getElementById("retry").hidden = true;
+
+  showQuestion();
 }
+
 showQuestion();
 </script>
+
 </body>
 </html>
